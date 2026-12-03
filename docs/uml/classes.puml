@@ -1,0 +1,106 @@
+@startuml classes
+title GéoCommune Diamniadio — Diagramme de classes
+skinparam classAttributeIconSize 0
+hide empty members
+
+' Toutes les géométries sont en UTM 28N (EPSG:32628)
+
+class Commune {
+  - id : int
+  - nom : string
+  - source : string
+  - licence : string
+  - geom : MultiPolygon
+  + surfaceBatie(annee : int) : float
+  + indicateurs() : Indicateurs
+}
+
+class Parcelle {
+  - id : int
+  - numero : string
+  - section : string
+  - surfaceM2 : float
+  - proprietaireFictif : string
+  - titreFoncier : string
+  - geom : Polygon
+  + estExposee() : bool
+  + batiments() : List<Batiment>
+  + fiche() : FicheParcellaire
+}
+
+class Batiment {
+  - id : int
+  - idOpenBuildings : string
+  - surfaceM2 : float
+  - confiance : float
+  - periode : PeriodeBati
+  - geom : Polygon
+  + estExpose() : bool
+}
+
+enum PeriodeBati {
+  AVANT_2018
+  APRES_2018
+}
+
+class Equipement {
+  - id : int
+  - osmId : bigint
+  - nom : string
+  - type : TypeEquipement
+  - estPropose : bool
+  - geom : Point
+}
+
+enum TypeEquipement {
+  POSTE_SANTE
+  ECOLE
+}
+
+class ZoneExposee {
+  - id : int
+  - source : string
+  - dateObservation : date
+  - surfaceM2 : float
+  - geom : MultiPolygon
+  + nbBatiments() : int
+  + nbParcelles() : int
+  + population() : float
+}
+
+class MaillePopulation {
+  - id : int
+  - population : float
+  - distanceSanteM : float
+  - geom : Polygon
+}
+
+class Utilisateur {
+  - id : int
+  - nom : string
+  - email : string
+  - motDePasseHash : string
+  - role : Role
+  + authentifier(motDePasse : string) : bool
+}
+
+enum Role {
+  AGENT
+  ADMIN
+}
+
+Commune "1" *-- "0..*" Parcelle : contient >
+Commune "1" *-- "0..*" Batiment : contient >
+Commune "1" *-- "0..*" Equipement : contient >
+Commune "1" *-- "0..*" ZoneExposee : contient >
+Commune "1" *-- "0..*" MaillePopulation : contient >
+Parcelle "1" o-- "0..*" Batiment : porte >
+ZoneExposee "0..*" -- "0..*" Batiment : expose >
+ZoneExposee "0..*" -- "0..*" Parcelle : touche >
+MaillePopulation "0..*" --> "1" Equipement : poste de santé\nle plus proche >
+Utilisateur "0..*" ..> "0..*" Parcelle : consulte >
+
+Batiment -- PeriodeBati
+Equipement -- TypeEquipement
+Utilisateur -- Role
+@enduml

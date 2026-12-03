@@ -1,0 +1,46 @@
+@startuml cas_utilisation
+title GéoCommune Diamniadio — Diagramme de cas d'utilisation
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Citoyen" as Citoyen
+actor "Agent communal" as Agent
+actor "Administrateur" as Admin
+
+Agent -|> Citoyen
+Admin -|> Agent
+
+rectangle "Observatoire GéoCommune" {
+  usecase "Afficher la carte\net ses couches (F1)" as UC1
+  usecase "Rechercher une parcelle (F2)" as UC2
+  usecase "Consulter la fiche\nparcellaire (F3)" as UC3
+  usecase "Calculer l'itinéraire vers\nle poste de santé le plus proche (F4)" as UC4
+  usecase "Consulter les\nindicateurs clés (F5)" as UC5
+  usecase "Voir le site proposé pour\nun nouveau poste de santé (F6)" as UC6
+  usecase "S'authentifier (F7)" as UC7
+  usecase "Gérer les comptes (F8)" as UC8
+  usecase "Recharger les couches\nde données (F8)" as UC9
+}
+
+Citoyen --> UC1
+Citoyen --> UC2
+Citoyen --> UC4
+Citoyen --> UC5
+Citoyen --> UC6
+
+Agent --> UC3
+
+Admin --> UC8
+Admin --> UC9
+
+UC3 ..> UC7 : <<include>>
+UC8 ..> UC7 : <<include>>
+UC9 ..> UC7 : <<include>>
+UC3 ..> UC2 : <<extend>>
+
+note right of UC3
+  Propriétaires et titres
+  fonciers fictifs
+end note
+@enduml

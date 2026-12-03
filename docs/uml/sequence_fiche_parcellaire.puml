@@ -1,0 +1,34 @@
+@startuml sequence_fiche_parcellaire
+title GéoCommune Diamniadio — Séquence « Consulter une fiche parcellaire »
+autonumber
+
+actor "Agent communal" as Agent
+participant "Interface React\n(MapLibre GL JS)" as Front
+participant "API Python\n(FastAPI)" as API
+database "PostGIS" as DB
+
+Agent -> Front : clique sur une parcelle\nou saisit son numéro
+Front -> API : GET /parcelles/{id}\n(jeton d'authentification)
+API -> API : vérifie le jeton et le rôle
+
+alt jeton invalide
+  API --> Front : 401 Non autorisé
+  Front --> Agent : demande de se connecter
+else jeton valide
+  API -> DB : SELECT parcelle WHERE id = {id}
+  alt parcelle introuvable
+    DB --> API : aucune ligne
+    API --> Front : 404 Parcelle introuvable
+    Front --> Agent : message d'erreur
+  else parcelle trouvée
+    DB --> API : parcelle (géométrie, surface,\npropriétaire fictif, titre)
+    API -> DB : bâtiments de la parcelle\n(ST_Within)
+    DB --> API : liste des bâtiments
+    API -> DB : exposition à l'inondation\n(ST_Intersects avec zone_exposee)
+    DB --> API : exposée oui / non, surface exposée
+    API --> Front : 200 fiche parcellaire (JSON)
+    Front -> Front : zoome sur la parcelle\net la met en surbrillance
+    Front --> Agent : affiche la fiche parcellaire
+  end
+end
+@enduml
