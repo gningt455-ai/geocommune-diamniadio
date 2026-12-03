@@ -1,0 +1,45 @@
+# Secrets
+.env
+
+# Données lourdes (régénérées par les scripts)
+data/
+*.tif
+*.tiff
+*.vrt
+*.nc
+*.zip
+*.gpkg-wal
+*.gpkg-shm
+*.osm.pbf
+*.osm
+exports/
+*.dump
+*.backup
+backups/
+
+# QGIS
+*.qgz~
+*.qgs~
+.qgis*/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node / React
+node_modules/
+frontend/dist/
+
+# Earth Engine
+.config/earthengine/
+*credentials*.json
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
