@@ -1,46 +1,28 @@
-@startuml cas_utilisation
-title GéoCommune Diamniadio — Diagramme de cas d'utilisation
+@startuml
+title Diagramme de cas d'utilisation - GéoCommune Diamniadio
 left to right direction
-skinparam packageStyle rectangle
-skinparam actorStyle awesome
 
-actor "Citoyen" as Citoyen
-actor "Agent communal" as Agent
-actor "Administrateur" as Admin
+actor "Citoyen" as C
+actor "Agent communal" as A
+A --|> C
 
-Agent -|> Citoyen
-Admin -|> Agent
-
-rectangle "Observatoire GéoCommune" {
-  usecase "Afficher la carte\net ses couches (F1)" as UC1
-  usecase "Rechercher une parcelle (F2)" as UC2
-  usecase "Consulter la fiche\nparcellaire (F3)" as UC3
-  usecase "Calculer l'itinéraire vers\nle poste de santé le plus proche (F4)" as UC4
-  usecase "Consulter les\nindicateurs clés (F5)" as UC5
-  usecase "Voir le site proposé pour\nun nouveau poste de santé (F6)" as UC6
-  usecase "S'authentifier (F7)" as UC7
-  usecase "Gérer les comptes (F8)" as UC8
-  usecase "Recharger les couches\nde données (F8)" as UC9
+rectangle "Observatoire GéoCommune Diamniadio" {
+  usecase "Afficher la carte\net ses couches" as UC1
+  usecase "Rechercher une parcelle" as UC2
+  usecase "Calculer l'itinéraire vers\nle poste de santé le plus proche" as UC3
+  usecase "Consulter le tableau de bord\n(chiffres clés)" as UC4
+  usecase "Voir le site proposé pour\nun nouveau poste de santé" as UC5
+  usecase "Voir les informations d'un terrain\n(fiche parcellaire)" as UC6
+  usecase "S'authentifier" as UC7
 }
 
-Citoyen --> UC1
-Citoyen --> UC2
-Citoyen --> UC4
-Citoyen --> UC5
-Citoyen --> UC6
+C -- UC1
+C -- UC2
+C -- UC3
+C -- UC4
+C -- UC5
+A -- UC6
 
-Agent --> UC3
-
-Admin --> UC8
-Admin --> UC9
-
-UC3 ..> UC7 : <<include>>
-UC8 ..> UC7 : <<include>>
-UC9 ..> UC7 : <<include>>
-UC3 ..> UC2 : <<extend>>
-
-note right of UC3
-  Propriétaires et titres
-  fonciers fictifs
-end note
+UC6 ..> UC7 : <<include>>
+UC2 <.. UC6 : <<extend>>
 @enduml
