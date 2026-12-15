@@ -1,0 +1,65 @@
+@startuml
+title Modèle logique de données - GéoCommune Diamniadio (PostGIS, SRID 32628)
+hide circle
+skinparam linetype ortho
+
+entity "parcelle" as parcelle {
+  * id : serial <<PK>>
+  --
+  * numero : text <<unique>>
+  * section : text
+  * proprietaire_fictif : text
+  titre_foncier : text
+  * surface_m2 : double (calculée)
+  * geom : Polygon, 32628
+}
+
+entity "batiment" as batiment {
+  * id : serial <<PK>>
+  --
+  parcelle_id : int <<FK>>
+  * surface_m2 : double (calculée)
+  * periode : periode_bati
+  * geom : Polygon, 32628
+}
+
+entity "equipement" as equipement {
+  * id : serial <<PK>>
+  --
+  * nom : text
+  * type : type_equipement
+  * est_propose : boolean
+  * geom : Point, 32628
+}
+
+entity "zone_exposee" as zone {
+  * id : serial <<PK>>
+  --
+  * source : text
+  * surface_m2 : double (calculée)
+  * geom : MultiPolygon, 32628
+}
+
+entity "utilisateur" as utilisateur {
+  * id : serial <<PK>>
+  --
+  * nom : text
+  * email : text <<unique>>
+  * mot_de_passe_hash : text
+}
+
+parcelle |o--o{ batiment : porte
+
+note right of zone
+  Les liens « expose » et « touche »
+  ne sont pas stockés : ils sont calculés
+  par intersection spatiale (ST_Intersects).
+end note
+
+note bottom of equipement
+  type_equipement : HOPITAL, CENTRE_SANTE,
+  POSTE_SANTE, CASE_SANTE, ECOLE
+  periode_bati : AVANT_2018, APRES_2018
+  Index spatial GiST sur chaque colonne geom.
+end note
+@enduml
