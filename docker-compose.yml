@@ -1,7 +1,7 @@
 services:
   db:
     # PostgreSQL + PostGIS + pgRouting dans une seule image
-    image: pgrouting/pgrouting:16-3.4-3.6
+    image: pgrouting/pgrouting:16-3.5-3.8
     restart: unless-stopped
     env_file: .env
     volumes:

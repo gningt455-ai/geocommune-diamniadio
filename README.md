@@ -70,7 +70,7 @@ Système de référence de travail : UTM 28N (EPSG:32628).
 
 | Donnée | Producteur | Licence |
 | --- | --- | --- |
-| Limite communale de Diamniadio | À documenter (source, date) | À documenter |
+| Limite communale de Diamniadio | OpenStreetMap, relation 12982164, extraite le 2026-12-03 (72,6 km²) | ODbL |
 | Sentinel-2 L2A | Copernicus | Accès libre |
 | Google Open Buildings v3 | Google Research | CC BY 4.0 ou ODbL |
 | OpenStreetMap | Contributeurs OSM | ODbL |

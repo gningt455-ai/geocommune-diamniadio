@@ -1,0 +1,9 @@
+# Dépendances des scripts d'extraction et d'import (lot 2)
+# Installation : pip install -r scripts/requirements.txt
+geopandas>=1.0
+shapely>=2.0
+pyogrio>=0.9
+osmnx>=2.0
+psycopg[binary]>=3.2
+earthengine-api>=1.4
+geemap>=0.35
